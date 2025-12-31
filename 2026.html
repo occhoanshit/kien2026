@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào Năm Mới 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --accent: #fde047;
+            --bg: #0f172a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lexend', sans-serif;
+            background: var(--bg);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        /* Glassmorphism Card */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .time-box {
+            background: rgba(124, 58, 237, 0.2);
+            padding: 1rem;
+            border-radius: 15px;
+            min-width: 80px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .time-box label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        #message {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0;
+            transition: 2s;
+        }
+
+        /* Hiệu ứng hạt bay phía sau */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <h1 id="title">Sắp đến năm 2026 rồi!</h1>
+        <div class="countdown">
+            <div class="time-box">
+                <span id="hours">00</span>
+                <label>Giờ</label>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <label>Phút</label>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <label>Giây</label>
+            </div>
+        </div>
+        <p id="message">"Chúc bạn một hành trình rực rỡ và đầy kết nối!"</p>
+    </div>
+
+    <script>
+        // Thiết lập thời điểm Giao thừa 2026
+        const targetDate = new Date('January 1, 2026 00:00:00').getTime();
+
+        const updateCountdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Tính toán thời gian
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Hiển thị
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+
+            // Khi chạm mốc 0h
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById('title').innerText = "CHÚC MỪNG NĂM MỚI 2026!";
+                document.getElementById('message').style.opacity = "1";
+                document.querySelector('.countdown').style.display = "none";
+                
+                // Bắn pháo hoa liên tục
+                fireworks();
+            }
+        }, 1000);
+
+        function fireworks() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
